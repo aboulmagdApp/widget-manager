@@ -14,12 +14,12 @@
   "author": "Mohamed Aboulmagd",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/widget-manager.git",
+    "url": "git+https://github.com/aboulmagdApp/widget-manager.git",
     "directory": "packages/dom"
   },
-  "homepage": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager#readme",
+  "homepage": "https://github.com/aboulmagdApp/widget-manager#readme",
   "bugs": {
-    "url": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager/issues"
+    "url": "https://github.com/aboulmagdApp/widget-manager/issues"
   },
   "type": "module",
   "sideEffects": ["**/*.css"],

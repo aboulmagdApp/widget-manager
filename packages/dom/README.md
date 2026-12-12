@@ -22,7 +22,7 @@ createWidgetUI({
 });
 ```
 
-ES modules only, with TypeScript declarations. Documentation and examples: [widget-manager](https://github.com/YOUR-GITHUB-USERNAME/widget-manager#readme).
+ES modules only, with TypeScript declarations. Documentation and examples: [widget-manager](https://github.com/aboulmagdApp/widget-manager#readme).
 
 ## License
 
