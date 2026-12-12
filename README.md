@@ -2,6 +2,14 @@
 
 Framework-agnostic widget management for map viewers and similar applications: a headless core with plain JavaScript and React/Next.js UIs.
 
+## Live Demo
+
+Try the Next.js example (Arabic, right-to-left): <https://widget-manager-demo.vercel.app/viewer>
+
+The styling is intentionally minimal. The demo is there to show the widget lifecycle, panel state and async cleanup: open Drawing or Measurement (الرسم, القياس) and watch the map handlers attach and release.
+
+Ideas, feedback and pull requests for the library or the demo are welcome. If you build something with it, feel free to share it in an [issue](https://github.com/aboulmagdApp/widget-manager/issues).
+
 ```text
 Vanilla JavaScript ── @m.magd/widget-manager-dom ────┐
 React ─────────────── @m.magd/widget-manager-react ──┼── @m.magd/widget-manager-core
