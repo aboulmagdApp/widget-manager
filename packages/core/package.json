@@ -1,0 +1,45 @@
+{
+  "name": "@m.magd/widget-manager-core",
+  "version": "0.1.0",
+  "description": "Headless, framework-agnostic widget manager",
+  "keywords": [
+    "widget",
+    "widget-manager",
+    "panel",
+    "state-machine",
+    "headless",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Mohamed Aboulmagd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/widget-manager.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

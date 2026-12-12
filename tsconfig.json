@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@m.magd/widget-manager-core": ["packages/core/src/index.ts"],
+      "@m.magd/widget-manager-dom": ["packages/dom/src/index.ts"],
+      "@m.magd/widget-manager-react": ["packages/react/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "packages/*/tests"]
+}

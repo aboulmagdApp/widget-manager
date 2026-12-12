@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, Tahoma, sans-serif; }
+.home { padding: 24px; }
+.viewer { display: flex; gap: 8px; height: 100vh; padding: 8px; box-sizing: border-box; background: #e8eef0; }
+.map { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-width: 0; }
+.tabs button[aria-selected='true'] { font-weight: 700; border-bottom: 2px solid currentColor; }
+.tabs button { background: none; border: 0; padding: 4px 8px; }
+/* Theme override through CSS variables. */
+.viewer :where(.mwm-menu, .mwm-panels, .mwm-dock) { --mwm-accent: #0f766e; }
+@media (max-width: 600px) { .viewer { flex-direction: column; height: auto; } .viewer .mwm-menu { flex-direction: row; overflow-x: auto; } }

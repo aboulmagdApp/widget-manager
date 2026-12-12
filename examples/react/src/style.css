@@ -1,0 +1,4 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+.viewer { display: flex; gap: 8px; min-height: 100vh; padding: 8px; box-sizing: border-box; background: #eef0f4; }
+.side { flex: 1; min-width: 0; }
+.custom { background: #1f2937; color: #fff; border-radius: 12px; padding: 12px; width: 260px; }

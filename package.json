@@ -1,0 +1,56 @@
+{
+  "name": "widget-manager",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Mohamed Aboulmagd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/widget-manager.git"
+  },
+  "homepage": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager/issues"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/dom",
+    "packages/react",
+    "examples/*"
+  ],
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @m.magd/widget-manager-core -w @m.magd/widget-manager-dom -w @m.magd/widget-manager-react",
+    "build:examples": "npm run build -w example-vanilla-js -w example-react -w example-nextjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:react18": "node scripts/test-react18.mjs",
+    "pack:packages": "node scripts/pack.mjs",
+    "test:consumer": "node scripts/consumer-test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run pack:packages && npm run test:consumer"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

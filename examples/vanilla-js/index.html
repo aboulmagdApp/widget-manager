@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>widget-manager — Vanilla JS</title>
+  </head>
+  <body>
+    <div class="viewer">
+      <nav id="menu"></nav>
+      <div id="panels"></div>
+      <main class="map">
+        <p>خريطة وهمية (mock map)</p>
+        <p>Map handlers: <output id="handlers">none</output></p>
+        <p>
+          <button id="order">Simulate map click on order 777</button>
+          <button id="teardown">Destroy widgets</button>
+        </p>
+        <div id="dock"></div>
+      </main>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

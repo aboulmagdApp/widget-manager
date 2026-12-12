@@ -1,0 +1,49 @@
+{
+  "name": "@m.magd/widget-manager-dom",
+  "version": "0.1.0",
+  "description": "Plain JavaScript UI for @m.magd/widget-manager-core",
+  "keywords": [
+    "widget",
+    "widget-manager",
+    "panel",
+    "dock",
+    "vanilla-js",
+    "rtl"
+  ],
+  "license": "MIT",
+  "author": "Mohamed Aboulmagd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-GITHUB-USERNAME/widget-manager.git",
+    "directory": "packages/dom"
+  },
+  "homepage": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR-GITHUB-USERNAME/widget-manager/issues"
+  },
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json && node ../../scripts/copy-css.mjs"
+  },
+  "dependencies": {
+    "@m.magd/widget-manager-core": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
