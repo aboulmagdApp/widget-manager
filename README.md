@@ -1,65 +1,47 @@
-# widget-manager
+# Widget Manager
 
-Framework-agnostic widget management for map viewers and similar applications: a headless core with plain JavaScript and React/Next.js UIs.
+A headless TypeScript widget manager for map viewers and similar apps, with plain JavaScript and React/Next.js UIs.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/aboulmagdApp/widget-manager/ci.yml?branch=main&label=CI)](https://github.com/aboulmagdApp/widget-manager/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40m.magd%2Fwidget-manager-core?label=npm)](https://www.npmjs.com/package/@m.magd/widget-manager-core)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://widget-manager-demo.vercel.app/viewer)
 
 ## Live Demo
 
 Try the Next.js example (Arabic, right-to-left): <https://widget-manager-demo.vercel.app/viewer>
 
-The styling is intentionally minimal. The demo is there to show the widget lifecycle, panel state and async cleanup: open Drawing or Measurement (الرسم, القياس) and watch the map handlers attach and release.
+The styling is intentionally minimal: the demo is there to show the headless lifecycle and cleanup, not a design. Open Drawing or Measurement (الرسم, القياس) and watch the map handlers attach and release.
 
-Ideas, feedback and pull requests for the library or the demo are welcome. If you build something with it, feel free to share it in an [issue](https://github.com/aboulmagdApp/widget-manager/issues).
+## Why Widget Manager?
 
-```text
-Vanilla JavaScript ── @m.magd/widget-manager-dom ────┐
-React ─────────────── @m.magd/widget-manager-react ──┼── @m.magd/widget-manager-core
-Next.js ───────────── @m.magd/widget-manager-react ──┘
+A viewer with several tools and panels tends to hit the same bugs:
+
+- **Stale async results.** A slow request finishes after the user has picked something else, or closed the panel, and overwrites what is on screen.
+- **Tangled panel state.** Open, minimized and active flags spread across components drift apart, and two tools end up active at once.
+- **Lingering listeners and tools.** A map click handler or draw tool stays attached after its panel is gone.
+
+The core keeps the state of every widget in one place (`closed`, `open`, `minimized`, plus a single active widget), applies an [opening policy](guides/state-machine.md#opening-policies) and runs [lifecycle hooks](guides/lifecycle.md) that receive `AbortSignal`s. Cancellation is cooperative: the manager aborts the signals and runs registered cleanups, and your hooks have to honor them.
+
+## Architecture
+
+```mermaid
+graph TD
+  dom["@m.magd/widget-manager-dom<br/>plain JavaScript UI"] --> core["@m.magd/widget-manager-core<br/>headless, zero runtime dependencies"]
+  react["@m.magd/widget-manager-react<br/>React 18+ and Next.js UI"] --> core
 ```
 
-| Package | Contents | Runtime dependencies |
+The two UI packages depend on the core and not on each other. The core has no runtime dependencies and no DOM access.
+
+## Packages
+
+| Package | Purpose | Install |
 | --- | --- | --- |
-| `@m.magd/widget-manager-core` | Registry, state, policies, lifecycle, events | none |
-| `@m.magd/widget-manager-dom` | Toolbar, panels, dock for plain JavaScript | core |
-| `@m.magd/widget-manager-react` | Provider, hooks, components (React 18+, Next.js) | core; `react` is a peer |
+| [`core`](https://www.npmjs.com/package/@m.magd/widget-manager-core) | Registry, state, policies, lifecycle, events. Use it alone to build your own UI. | `npm install @m.magd/widget-manager-core` |
+| [`dom`](https://www.npmjs.com/package/@m.magd/widget-manager-dom) | Toolbar, panels and dock for plain JavaScript | `npm install @m.magd/widget-manager-core @m.magd/widget-manager-dom` |
+| [`react`](https://www.npmjs.com/package/@m.magd/widget-manager-react) | Provider, hooks and components for React 18+ and Next.js. `react` is a peer dependency. | `npm install @m.magd/widget-manager-core @m.magd/widget-manager-react` |
 
-ESM only, with TypeScript declarations.
-
-## Develop
-
-Working on this repository requires Node 24.15 or newer within the 24 line. The published packages are ES modules with no such requirement. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-```sh
-npm ci
-npm run build          # packages
-npm test               # unit and component tests
-npm run typecheck
-npm run lint
-
-npm run build:examples
-npm run test:e2e       # uses the installed Google Chrome
-npm run test:react18   # React adapter tests against React 18 (needs the network)
-
-npm run pack:packages  # tarballs in artifacts/
-npm run test:consumer  # installs the tarballs into an empty project
-npm run bench
-```
-
-## Examples
-
-Build the packages first (`npm run build`).
-
-| Example | Command | URL |
-| --- | --- | --- |
-| Vanilla JavaScript | `npm run dev -w example-vanilla-js` | http://localhost:5173 |
-| React | `npm run dev -w example-react` | http://localhost:5174 |
-| Next.js | `npm run dev -w example-nextjs` | http://localhost:3100/viewer |
-
-## Install
-
-```sh
-npm install @m.magd/widget-manager-core @m.magd/widget-manager-react   # React / Next.js
-npm install @m.magd/widget-manager-core @m.magd/widget-manager-dom     # plain JavaScript
-```
+Install only what matches your stack. All packages are ES modules with TypeScript declarations.
 
 ## Quick start
 
@@ -193,6 +175,46 @@ Rules:
 
 See [examples/nextjs](examples/nextjs) for a complete RTL viewer.
 
+## Cancellation by Design
+
+Every lifecycle hook except `onDestroy` receives three signals:
+
+| Signal | Aborted when | Use it for |
+| --- | --- | --- |
+| `signal` | the session closes | layers, subscriptions, anything kept while minimized |
+| `payloadSignal` | a newer payload arrives, or the session closes | requests for that payload |
+| `activeSignal` | the widget stops being active (switched away, minimized or closed) | draw tools, map click handlers |
+
+Pass the signal to work that accepts it, and check it again after the last `await` before changing anything:
+
+```ts
+import { createWidgetManager } from '@m.magd/widget-manager-core';
+
+type Payloads = { 'order-details': { orderId: string } };
+
+declare function render(order: unknown): void; // your UI code
+
+async function load(payload: Payloads['order-details'] | undefined, payloadSignal: AbortSignal) {
+  if (!payload) return;
+  const response = await fetch(`/api/orders/${encodeURIComponent(payload.orderId)}`, { signal: payloadSignal });
+  const order: unknown = await response.json();
+  if (payloadSignal.aborted) return; // superseded or closed while we were waiting
+  render(order);
+}
+
+const manager = createWidgetManager<Payloads>();
+manager.register({
+  id: 'order-details',
+  title: 'Order details',
+  onOpen: ({ payload, payloadSignal }) => load(payload, payloadSignal),
+  onUpdate: ({ payload, payloadSignal }) => load(payload, payloadSignal),
+});
+
+await manager.open('order-details', { orderId: '1' });
+```
+
+For resources that live as long as the session, register a release with `addCleanup`. See [resource ownership](guides/resource-ownership.md) for the full pattern.
+
 ## UI customization
 
 | Need | Plain JavaScript | React |
@@ -244,6 +266,42 @@ See [configuration](guides/configuration.md#changing-metadata).
 - [State machine and opening policies](guides/state-machine.md)
 - [Lifecycle](guides/lifecycle.md)
 - [Resource ownership for GIS widgets](guides/resource-ownership.md)
+
+## Examples
+
+Build the packages first (`npm run build`).
+
+| Example | Command | URL |
+| --- | --- | --- |
+| Vanilla JavaScript | `npm run dev -w example-vanilla-js` | http://localhost:5173 |
+| React | `npm run dev -w example-react` | http://localhost:5174 |
+| Next.js | `npm run dev -w example-nextjs` | http://localhost:3100/viewer |
+
+## Develop
+
+Working on this repository requires Node 24.15 or newer within the 24 line. The published packages are ES modules with no such requirement.
+
+```sh
+npm ci
+npm run build          # packages
+npm test               # unit and component tests
+npm run typecheck
+npm run lint
+
+npm run build:examples
+npm run test:e2e       # uses the installed Google Chrome
+npm run test:react18   # React adapter tests against React 18 (needs the network)
+
+npm run pack:packages  # tarballs in artifacts/
+npm run test:consumer  # installs the tarballs into an empty project
+npm run bench
+```
+
+## Contributing, feedback and showcase
+
+Bug reports, ideas and pull requests for the library or the demo are welcome: open an [issue](https://github.com/aboulmagdApp/widget-manager/issues), and see [CONTRIBUTING.md](CONTRIBUTING.md) before starting a large change. If you build something with it, feel free to share it in an issue too.
+
+Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
