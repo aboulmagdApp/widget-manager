@@ -11,7 +11,7 @@ describe('server rendering', () => {
     const createManager = () => {
       created++;
       const manager = createWidgetManager();
-      manager.register({ id: 'a', title: 'البحث المكاني' });
+      manager.register({ id: 'a', title: 'البحث' });
       return manager;
     };
     const tree = () => (
@@ -23,7 +23,7 @@ describe('server rendering', () => {
     );
     const first = renderToString(tree());
     const second = renderToString(tree());
-    expect(first).toContain('البحث المكاني');
+    expect(first).toContain('البحث');
     expect(first).toContain('dir="rtl"');
     expect(second).toBe(first);
     expect(created).toBe(2);

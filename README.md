@@ -78,7 +78,7 @@ import { createWidgetUI } from '@m.magd/widget-manager-dom';
 import '@m.magd/widget-manager-dom/styles.css'; // optional theme
 
 const manager = createWidgetManager();
-manager.register({ id: 'search', title: 'البحث المكاني' });
+manager.register({ id: 'search', title: 'البحث' });
 
 const ui = createWidgetUI({
   manager,

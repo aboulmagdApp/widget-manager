@@ -4,8 +4,8 @@ Widgets are plain objects; no base class.
 
 ```ts
 manager.register({
-  id: 'spatial-search',      // required: letters, digits, _ . : -
-  title: 'البحث المكاني',     // required
+  id: 'search',      // required: letters, digits, _ . : -
+  title: 'البحث',     // required
   icon: 'search',            // name or image URL; the UI layer interprets it
   badge: 3,                  // short text on the menu and dock buttons
   tooltip: 'Find orders',   // tooltip of those buttons
@@ -60,8 +60,8 @@ The default stylesheet also applies font, colour and cursor to buttons inside pa
 Definitions are copied at registration. These six properties can change afterwards, for example on a language switch:
 
 ```ts
-manager.updateWidget('spatial-search', {
-  title: 'Spatial search',
+manager.updateWidget('search', {
+  title: 'Search',
   icon: 'search',
   badge: 5,          // `undefined` removes the badge
   tooltip: 'Find orders',

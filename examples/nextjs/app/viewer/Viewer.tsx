@@ -48,7 +48,7 @@ function createViewerManager(mapService: MapService) {
     });
   manager.register({
     id: 'search',
-    title: 'البحث المكاني',
+    title: 'البحث',
     icon: 'search',
     order: 1,
     layout: { width: 420, minWidth: 320, maxWidth: 800, resizable: true },

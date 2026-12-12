@@ -5,7 +5,7 @@ const BASE = 'http://localhost:3100';
 test('server HTML contains the RTL toolbar', async ({ request }) => {
   const html = await (await request.get(`${BASE}/viewer`)).text();
   expect(html).toContain('dir="rtl"');
-  expect(html).toContain('البحث المكاني');
+  expect(html).toContain('البحث');
   expect(html).toContain('role="toolbar"');
 });
 
@@ -43,7 +43,7 @@ test('route navigation disposes the provider and starts fresh', async ({ page })
   await expect(page.getByTestId('handlers')).toHaveText('measurement');
   await page.getByRole('link', { name: 'الصفحة الرئيسية' }).click();
   await expect(page.locator('.mwm-menu')).toHaveCount(0);
-  await page.getByRole('link', { name: 'فتح المستكشف' }).click();
+  await page.getByRole('link', { name: 'فتح المثال' }).click();
   await expect(page.locator('.mwm-menu-item')).toHaveCount(4);
   await expect(page.locator('.mwm-panel')).toHaveCount(0);
   await expect(page.getByTestId('handlers')).toHaveText('none');
