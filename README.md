@@ -37,11 +37,13 @@ The two UI packages depend on the core and not on each other. The core has no ru
 
 | Package | Purpose | Install |
 | --- | --- | --- |
-| [`core`](https://www.npmjs.com/package/@m.magd/widget-manager-core) | Registry, state, policies, lifecycle, events. Use it alone to build your own UI. | `npm install @m.magd/widget-manager-core` |
-| [`dom`](https://www.npmjs.com/package/@m.magd/widget-manager-dom) | Toolbar, panels and dock for plain JavaScript | `npm install @m.magd/widget-manager-core @m.magd/widget-manager-dom` |
-| [`react`](https://www.npmjs.com/package/@m.magd/widget-manager-react) | Provider, hooks and components for React 18+ and Next.js. `react` is a peer dependency. | `npm install @m.magd/widget-manager-core @m.magd/widget-manager-react` |
+| [`core`](https://www.npmjs.com/package/@m.magd/widget-manager-core) | Registry, state, policies, lifecycle, events. Use it alone to build your own UI. | `npm install "@m.magd/widget-manager-core"` |
+| [`dom`](https://www.npmjs.com/package/@m.magd/widget-manager-dom) | Toolbar, panels and dock for plain JavaScript | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-dom"` |
+| [`react`](https://www.npmjs.com/package/@m.magd/widget-manager-react) | Provider, hooks and components for React 18+ and Next.js. `react` is a peer dependency. | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-react"` |
 
 Install only what matches your stack. All packages are ES modules with TypeScript declarations.
+
+Package names are quoted to ensure installation commands work across PowerShell, Windows CMD, Bash, and Zsh.
 
 ## Quick start
 

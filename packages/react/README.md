@@ -3,7 +3,7 @@
 Provider, hooks and components for React 18+ and the Next.js App Router.
 
 ```sh
-npm install @m.magd/widget-manager-core @m.magd/widget-manager-react
+npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-react"
 ```
 
 ```tsx

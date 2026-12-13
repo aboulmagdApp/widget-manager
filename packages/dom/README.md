@@ -3,7 +3,7 @@
 Toolbar, panels and dock for plain JavaScript, with keyboard navigation and RTL/LTR support.
 
 ```sh
-npm install @m.magd/widget-manager-core @m.magd/widget-manager-dom
+npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-dom"
 ```
 
 ```js

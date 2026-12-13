@@ -3,7 +3,7 @@
 Headless, framework-agnostic widget manager: registry, state, opening policies and lifecycle. No runtime dependencies.
 
 ```sh
-npm install @m.magd/widget-manager-core
+npm install "@m.magd/widget-manager-core"
 ```
 
 ```js
