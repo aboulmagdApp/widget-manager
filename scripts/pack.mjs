@@ -6,7 +6,7 @@ rmSync('artifacts', { recursive: true, force: true });
 mkdirSync('artifacts');
 
 const json = execSync(
-  'npm pack --json --pack-destination artifacts -w @m.magd/widget-manager-core -w @m.magd/widget-manager-dom -w @m.magd/widget-manager-react',
+  'npm pack --json --pack-destination artifacts -w @m.magd/widget-manager-core -w @m.magd/widget-manager-dom -w @m.magd/widget-manager-react -w @m.magd/widget-manager-angular',
   { encoding: 'utf8' },
 );
 const parsed = JSON.parse(json);
@@ -21,4 +21,4 @@ for (const p of packages) {
     console.error('  unexpected files:', unexpected.map((f) => f.path));
   }
 }
-if (bad || packages.length !== 3) process.exit(1);
+if (bad || packages.length !== 4) process.exit(1);

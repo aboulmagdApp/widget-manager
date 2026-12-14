@@ -9,6 +9,7 @@ export default defineConfig({
       '@m.magd/widget-manager-core': src('core'),
       '@m.magd/widget-manager-dom': src('dom'),
       '@m.magd/widget-manager-react': src('react'),
+      '@m.magd/widget-manager-angular': src('angular'),
     },
   },
   test: {

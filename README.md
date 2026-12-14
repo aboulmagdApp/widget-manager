@@ -1,6 +1,6 @@
 # Widget Manager
 
-A headless TypeScript widget manager for map viewers and similar apps, with plain JavaScript and React/Next.js UIs.
+A headless TypeScript widget manager for map viewers and similar apps, with plain JavaScript and React/Next.js UIs and an Angular adapter.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/aboulmagdApp/widget-manager/ci.yml?branch=main&label=CI)](https://github.com/aboulmagdApp/widget-manager/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/%40m.magd%2Fwidget-manager-core?label=npm)](https://www.npmjs.com/package/@m.magd/widget-manager-core)
@@ -29,9 +29,10 @@ The core keeps the state of every widget in one place (`closed`, `open`, `minimi
 graph TD
   dom["@m.magd/widget-manager-dom<br/>plain JavaScript UI"] --> core["@m.magd/widget-manager-core<br/>headless, zero runtime dependencies"]
   react["@m.magd/widget-manager-react<br/>React 18+ and Next.js UI"] --> core
+  angular["@m.magd/widget-manager-angular<br/>Angular 21 DI and signals"] --> core
 ```
 
-The two UI packages depend on the core and not on each other. The core has no runtime dependencies and no DOM access.
+The `dom`, `react` and `angular` packages depend on the core and not on each other. The core has no runtime dependencies and no DOM access.
 
 ## Packages
 
@@ -40,6 +41,7 @@ The two UI packages depend on the core and not on each other. The core has no ru
 | [`core`](https://www.npmjs.com/package/@m.magd/widget-manager-core) | Registry, state, policies, lifecycle, events. Use it alone to build your own UI. | `npm install "@m.magd/widget-manager-core"` |
 | [`dom`](https://www.npmjs.com/package/@m.magd/widget-manager-dom) | Toolbar, panels and dock for plain JavaScript | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-dom"` |
 | [`react`](https://www.npmjs.com/package/@m.magd/widget-manager-react) | Provider, hooks and components for React 18+ and Next.js. `react` is a peer dependency. | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-react"` |
+| [`angular`](https://www.npmjs.com/package/@m.magd/widget-manager-angular) | Provider and signals for Angular 21, without UI components. `@angular/core` is a peer dependency. | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-angular"` |
 
 Install only what matches your stack. All packages are ES modules with TypeScript declarations.
 
@@ -177,6 +179,32 @@ Rules:
 
 See [examples/nextjs](examples/nextjs) for a complete RTL viewer.
 
+### Angular 21
+
+The adapter provides the manager and exposes its snapshot as a signal; the templates are yours.
+
+```ts
+@Component({
+  selector: 'app-workspace',
+  providers: [provideWidgetManager({ createManager })],
+  template: `
+    @for (widget of snapshot().widgets; track widget.id) {
+      <button type="button" (click)="open(widget.id)">{{ widget.title }}</button>
+    }
+  `,
+})
+export class Workspace {
+  private readonly manager = injectWidgetManager();
+  protected readonly snapshot = injectWidgetSnapshot();
+
+  protected open(id: string) {
+    this.manager.open(id).catch((error: unknown) => console.error(error));
+  }
+}
+```
+
+See the [package README](packages/angular/README.md) for ownership and rules, and [examples/angular](examples/angular), an interactive workspace with a toolbar, panels and dock.
+
 ## Cancellation by Design
 
 Every lifecycle hook except `onDestroy` receives three signals:
@@ -271,7 +299,7 @@ See [configuration](guides/configuration.md#changing-metadata).
 
 ## Agent Skill
 
-[`skills/widget-manager`](skills/widget-manager/SKILL.md) is an instruction file for coding agents. It helps an agent add Widget Manager to your app or review existing widgets: installation, lifecycle hooks, cancellation, resource cleanup and lifecycle tests, for plain JavaScript, React and Next.js. It is written for version 0.1.0.
+[`skills/widget-manager`](skills/widget-manager/SKILL.md) is an instruction file for coding agents. It helps an agent add Widget Manager to your app or review existing widgets: installation, lifecycle hooks, cancellation, resource cleanup and lifecycle tests, for plain JavaScript, React, Next.js and Angular. It is written for version 0.1.0.
 
 The skill was created by Claude, Anthropic's AI assistant. Widget Manager is created and maintained by Mohamed Aboulmagd.
 
@@ -300,6 +328,7 @@ Build the packages first (`npm run build`).
 | Vanilla JavaScript | `npm run dev -w example-vanilla-js` | http://localhost:5173 |
 | React | `npm run dev -w example-react` | http://localhost:5174 |
 | Next.js | `npm run dev -w example-nextjs` | http://localhost:3100/viewer |
+| Angular | `npm run dev -w example-angular` | http://localhost:5175 |
 
 ## Develop
 

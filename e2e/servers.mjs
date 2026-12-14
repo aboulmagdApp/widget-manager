@@ -13,6 +13,7 @@ const next = bin('next', 'dist/bin/next');
 const servers = [
   { dir: 'examples/vanilla-js', port: 4173, args: [vite, 'preview', '--port', '4173', '--strictPort'] },
   { dir: 'examples/react', port: 4174, args: [vite, 'preview', '--port', '4174', '--strictPort'] },
+  { dir: 'examples/angular', port: 4175, args: [vite, 'preview', '--port', '4175', '--strictPort', '--outDir', 'dist/browser'] },
   { dir: 'examples/nextjs', port: 3100, args: [next, process.env.NEXT_DEV ? 'dev' : 'start', '--port', '3100'] },
 ];
 

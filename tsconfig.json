@@ -8,7 +8,8 @@
     "paths": {
       "@m.magd/widget-manager-core": ["packages/core/src/index.ts"],
       "@m.magd/widget-manager-dom": ["packages/dom/src/index.ts"],
-      "@m.magd/widget-manager-react": ["packages/react/src/index.ts"]
+      "@m.magd/widget-manager-react": ["packages/react/src/index.ts"],
+      "@m.magd/widget-manager-angular": ["packages/angular/src/index.ts"]
     }
   },
   "include": ["packages/*/src", "packages/*/tests"]

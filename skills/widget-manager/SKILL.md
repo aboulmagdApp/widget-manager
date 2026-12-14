@@ -1,6 +1,6 @@
 ---
 name: widget-manager
-description: Build or review widgets, tool panels and map tools with Widget Manager (@m.magd/widget-manager-core, -dom, -react) in Vanilla JavaScript, React or Next.js apps, especially GIS viewers. Use when installing these packages, registering widgets, writing lifecycle hooks, cancelling async work, fixing stale results or duplicated map handlers and draw tools, or testing widget cleanup.
+description: Build or review widgets, tool panels and map tools with Widget Manager (@m.magd/widget-manager-core, -dom, -react, -angular) in Vanilla JavaScript, React, Next.js or Angular apps, especially GIS viewers. Use when installing these packages, registering widgets, writing lifecycle hooks, cancelling async work, fixing stale results or duplicated map handlers and draw tools, or testing widget cleanup.
 license: MIT
 metadata:
   package-version: "0.1.0"
@@ -22,6 +22,7 @@ Check the app's `package.json`, then install only what matches. Keep the quotes:
 | Own UI, or Node | `npm install "@m.magd/widget-manager-core"` |
 | Vanilla JavaScript | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-dom"` |
 | React 18+ / Next.js | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-react"` |
+| Angular 21 | `npm install "@m.magd/widget-manager-core" "@m.magd/widget-manager-angular"` |
 
 The packages are ES modules only.
 
@@ -289,7 +290,75 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 }
 ```
 
-## 7. API facts
+## 7. Angular 21
+
+The adapter has no UI components: render from the snapshot signal in your own templates. `widgets.ts` is the file from section 3.
+
+```ts
+// viewer.ts
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { injectWidgetManager, injectWidgetSnapshot, provideWidgetManager } from '@m.magd/widget-manager-angular';
+import { createServices } from './services'; // your GIS adapter
+import { createViewerManager } from './widgets';
+import type { AppContext } from './widgets';
+
+@Component({
+  selector: 'app-viewer',
+  providers: [provideWidgetManager({ createManager: () => createViewerManager(createServices()) })],
+  template: `
+    @for (widget of snapshot().widgets; track widget.id) {
+      <button type="button" [attr.aria-pressed]="widget.state === 'open'" (click)="run(manager.open(widget.id))">
+        {{ widget.title }}
+      </button>
+    }
+    @for (widget of mounted(); track widget.sessionId) {
+      <section [hidden]="widget.state !== 'open'">
+        <h2>{{ widget.title }}</h2>
+        <button type="button" (click)="run(manager.minimize(widget.id))">Minimize</button>
+        <button type="button" (click)="run(manager.close(widget.id))">Close</button>
+        @if (widget.id === 'order-details') {
+          <p>{{ orderText() }}</p>
+        }
+      </section>
+    }
+    @for (widget of snapshot().widgets; track widget.id) {
+      @if (widget.state === 'minimized') {
+        <button type="button" (click)="run(manager.restore(widget.id))">Restore {{ widget.title }}</button>
+      }
+    }
+  `,
+})
+export class Viewer {
+  // Snapshot ids are plain strings, so the id type is left open here.
+  protected readonly manager = injectWidgetManager<Record<string, unknown>, AppContext>();
+  protected readonly snapshot = injectWidgetSnapshot();
+  protected readonly mounted = computed(() =>
+    this.snapshot().widgets.filter((w) => w.state === 'open' || (w.state === 'minimized' && w.behavior.keepAlive)),
+  );
+  private readonly order = signal(this.manager.context.order.get());
+  protected readonly orderText = computed(() => {
+    const view = this.order();
+    return view.phase === 'ready' ? view.text : view.phase;
+  });
+
+  constructor() {
+    const { order } = this.manager.context;
+    inject(DestroyRef).onDestroy(order.subscribe(() => this.order.set(order.get())));
+  }
+
+  protected run(operation: Promise<unknown>) {
+    operation.catch(() => {}); // hook errors already reached onError
+  }
+}
+```
+
+- `createManager` destroys the manager with the component or application that declares the provider. Route `providers` are kept after navigation, so provide it on the routed component for one manager per visit. It runs in an injection context, so it can `inject()` services. With `{ manager }` you destroy it yourself.
+- Do not copy widget state into your own signals: derive it with `computed` from `injectWidgetSnapshot()`.
+- Do not call manager operations from a template expression or `computed`; inside an `effect`, wrap them in `untracked`.
+- Where code opens a widget with a payload, inject `injectWidgetManager<Payloads, AppContext>()` to have it checked.
+- Server-side rendering is not tested; Angular 22 is not supported yet.
+
+## 8. API facts
 
 Do not invent methods. This is the whole manager surface.
 
@@ -301,11 +370,11 @@ Do not invent methods. This is the whole manager surface.
 - **`exclusive`:** opening one widget minimizes the other. If that one has `behavior.minimizable: false`, `open` rejects with `POLICY_CONFLICT`.
 - There is no `toggle`, `closeAll`, persistence or panel dragging. Build these in the app if needed.
 
-## 8. Anti-patterns
+## 9. Anti-patterns
 
 | Wrong | Right |
 | --- | --- |
-| `const [isOpen, setOpen] = useState()` | `useWidgetState(id)?.state` |
+| `const [isOpen, setOpen] = useState()` | `useWidgetState(id)?.state` (Angular: `computed` from `injectWidgetSnapshot()`) |
 | map handler in `useEffect` or a renderer | `onActivate` + `activeSignal` |
 | `await fetch(url)` then write | pass `payloadSignal`, then check `aborted` |
 | `signal` for the current request | `payloadSignal` |
@@ -314,7 +383,7 @@ Do not invent methods. This is the whole manager surface.
 | `const manager = createWidgetManager()` at module scope with SSR | `createManager` on the provider |
 | adding and removing DOM panels by hand | `WidgetHost` or `createWidgetUI` |
 
-## 9. Validate
+## 10. Validate
 
 Run the app's build and type check, then test the lifecycle with fake services that count live resources. No DOM is needed. This uses Vitest (`npm install -D vitest`):
 

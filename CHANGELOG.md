@@ -1,5 +1,13 @@
 # Changelog
 
+## @m.magd/widget-manager-angular 0.1.0 (unreleased)
+
+First release of the Angular 21 adapter. The core, DOM and React packages are unchanged at 0.1.0.
+
+- `provideWidgetManager()`, `injectWidgetManager()` and `injectWidgetSnapshot()`.
+- Owned managers are destroyed with the declaring scope, after any unfinished close; supplied managers are left alone.
+- Requires `@angular/core` 21. Server-side rendering is not tested.
+
 ## 0.1.0
 
 Initial public release.
