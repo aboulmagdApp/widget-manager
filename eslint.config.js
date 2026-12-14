@@ -4,7 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.next/**', '**/node_modules/**', '**/next-env.d.ts', 'artifacts/**'] },
+  { ignores: ['**/dist/**', '**/.next/**', '**/node_modules/**', '**/next-env.d.ts', '**/.angular/**', 'artifacts/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
@@ -30,6 +30,15 @@ export default tseslint.config(
       'no-restricted-imports': [
         'error',
         { patterns: ['react*', 'next*', '@arcgis/*', '*arcgis*', '@m.magd/*', '!@m.magd/widget-manager-core'] },
+      ],
+    },
+  },
+  {
+    files: ['packages/angular/src/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: ['react*', 'next*', 'rxjs*', '@arcgis/*', '*arcgis*', '@m.magd/*', '!@m.magd/widget-manager-core'] },
       ],
     },
   },

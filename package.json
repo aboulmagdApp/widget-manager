@@ -17,14 +17,15 @@
     "packages/core",
     "packages/dom",
     "packages/react",
+    "packages/angular",
     "examples/*"
   ],
   "engines": {
     "node": "^24.15.0"
   },
   "scripts": {
-    "build": "npm run build -w @m.magd/widget-manager-core -w @m.magd/widget-manager-dom -w @m.magd/widget-manager-react",
-    "build:examples": "npm run build -w example-vanilla-js -w example-react -w example-nextjs",
+    "build": "npm run build -w @m.magd/widget-manager-core -w @m.magd/widget-manager-dom -w @m.magd/widget-manager-react -w @m.magd/widget-manager-angular",
+    "build:examples": "npm run build -w example-vanilla-js -w example-react -w example-nextjs -w example-angular",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "test": "vitest run",
@@ -36,6 +37,10 @@
     "verify": "npm run build && npm run typecheck && npm run lint && npm test && npm run pack:packages && npm run test:consumer"
   },
   "devDependencies": {
+    "@angular/common": "^21.2.27",
+    "@angular/compiler": "^21.2.27",
+    "@angular/core": "^21.2.27",
+    "@angular/platform-browser": "^21.2.27",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.2",
@@ -49,6 +54,7 @@
     "jsdom": "^31.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"

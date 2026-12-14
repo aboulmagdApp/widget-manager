@@ -118,3 +118,19 @@ Also exported: `createDefaultShell`, `defaultIcon`, `defaultLabels`.
 | `WidgetIcon` | `widget` |
 
 Widget components receive `{ widgetId, payload }`.
+
+## `@m.magd/widget-manager-angular`
+
+Angular 21 (`@angular/core >=21 <22`). No components or directives; server-side rendering is not tested.
+
+| Export | Notes |
+| --- | --- |
+| `provideWidgetManager(options?)` | A provider for the application, a route or a component. `{ manager }` or `{ createManager }`; with neither, a default manager. `createManager` runs in an injection context. |
+| `injectWidgetManager<Payloads, Context>()` | The provided manager; type arguments are not checked against the provider. |
+| `injectWidgetSnapshot()` | `Signal<ManagerSnapshot>`; unsubscribes when the calling component or service is destroyed. Derive one widget with `computed`. |
+
+A manager passed as `manager` is never destroyed. One the adapter created is destroyed with the declaring scope, once any unfinished `close` settles. Angular keeps a route's injector after you navigate away, so a manager provided in route `providers` lives on; provide it on the routed component for one manager per visit. As under React, disposal unregisters every widget at once, so `onDestroy` of a widget can run before its pending `close` finishes. A failed disposal is logged by error type, and the failing hook or cleanup reaches `onError`.
+
+Call operations from event handlers, hooks or services. Inside a `computed` or template expression the signal update is rejected; inside an `effect`, use `untracked`.
+
+To wait for a pending close, the adapter uses a private disposal hook in the core, as the React provider does. This is known technical debt, and the reason the core dependency is pinned to an exact version.

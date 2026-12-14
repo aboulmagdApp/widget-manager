@@ -1,0 +1,26 @@
+{
+  "name": "example-angular",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "architect example-angular:serve --port 5175",
+    "build": "architect example-angular:build:production"
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@m.magd/widget-manager-angular": "0.1.0",
+    "@m.magd/widget-manager-core": "0.1.0",
+    "@m.magd/widget-manager-dom": "0.1.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/architect-cli": "~0.2102.33",
+    "@angular/build": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0"
+  }
+}

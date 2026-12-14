@@ -1,0 +1,8 @@
+/* The shared stylesheet of the DOM and React UIs, reused for the same `mwm-*` classes. */
+@import '@m.magd/widget-manager-dom/styles.css';
+
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; background: #eef0f4; }
+app-root { display: block; padding: 16px; }
+h1 { margin: 0 0 16px; font-size: 20px; }
+app-workspace { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.stage { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; min-height: 320px; }
