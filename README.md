@@ -269,6 +269,28 @@ See [configuration](guides/configuration.md#changing-metadata).
 - [Lifecycle](guides/lifecycle.md)
 - [Resource ownership for GIS widgets](guides/resource-ownership.md)
 
+## Agent Skill
+
+[`skills/widget-manager`](skills/widget-manager/SKILL.md) is an instruction file for coding agents. It helps an agent add Widget Manager to your app or review existing widgets: installation, lifecycle hooks, cancellation, resource cleanup and lifecycle tests, for plain JavaScript, React and Next.js. It is written for version 0.1.0.
+
+The skill was created by Claude, Anthropic's AI assistant. Widget Manager is created and maintained by Mohamed Aboulmagd.
+
+To use it with Claude Code, copy that folder into your application's `.claude/skills/` directory (or `~/.claude/skills/` for all your projects). From your application's root, with this repository cloned next to it:
+
+```powershell
+# PowerShell
+New-Item -ItemType Directory -Force .claude\skills
+Copy-Item -Recurse ..\widget-manager\skills\widget-manager .claude\skills\
+```
+
+```bash
+# Bash
+mkdir -p .claude/skills
+cp -r ../widget-manager/skills/widget-manager .claude/skills/
+```
+
+Then ask for what you need, for example "add a measurement tool with Widget Manager", or invoke it with `/widget-manager`.
+
 ## Examples
 
 Build the packages first (`npm run build`).
