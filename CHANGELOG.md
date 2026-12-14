@@ -1,12 +1,20 @@
 # Changelog
 
-## @m.magd/widget-manager-angular 0.1.0 (unreleased)
+## 0.2.0: Angular Integration (unreleased)
 
-First release of the Angular 21 adapter. The core, DOM and React packages are unchanged at 0.1.0.
+All four packages now share one version. There are no breaking API changes. `dom`, `react` and `angular` pin the same `core` version, so upgrade the packages you use together.
 
-- `provideWidgetManager()`, `injectWidgetManager()` and `injectWidgetSnapshot()`.
-- Owned managers are destroyed with the declaring scope, after any unfinished close; supplied managers are left alone.
-- Requires `@angular/core` 21. Server-side rendering is not tested.
+### @m.magd/widget-manager-angular (new)
+- `provideWidgetManager()`, `injectWidgetManager()` and `injectWidgetSnapshot()` for Angular 21, without UI components.
+- Owned managers are destroyed with the declaring component or application, after any unfinished close; supplied managers are left alone.
+- Server-side rendering is not tested, and Angular 22 is not supported.
+
+### @m.magd/widget-manager-core, -dom, -react
+- No source changes since 0.1.0.
+- Package READMEs quote scoped names in install commands, so they work in PowerShell.
+
+### Repository
+- Angular example (an interactive workspace) and an Agent Skill for coding agents, now covering Angular.
 
 ## 0.1.0
 

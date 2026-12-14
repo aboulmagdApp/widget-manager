@@ -3,7 +3,7 @@ name: widget-manager
 description: Build or review widgets, tool panels and map tools with Widget Manager (@m.magd/widget-manager-core, -dom, -react, -angular) in Vanilla JavaScript, React, Next.js or Angular apps, especially GIS viewers. Use when installing these packages, registering widgets, writing lifecycle hooks, cancelling async work, fixing stale results or duplicated map handlers and draw tools, or testing widget cleanup.
 license: MIT
 metadata:
-  package-version: "0.1.0"
+  package-version: "0.2.0"
   author: "Claude (Anthropic)"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 A headless manager for widgets that are `closed`, `open` or `minimized`, with one active widget. It aborts signals and runs cleanups. It cannot stop code that ignores a signal, or release what was never registered.
 
-Written for version 0.1.0. If the installed version differs, trust the `.d.ts` files in `node_modules/@m.magd/*/dist` over this document.
+Written for version 0.2.0. If the installed version differs, trust the `.d.ts` files in `node_modules/@m.magd/*/dist` over this document.
 
 ## 1. Install
 
@@ -457,11 +457,11 @@ In the running app also confirm: switching tools leaves one map handler, closing
 
 ## Official guides
 
-- [Public API](https://github.com/aboulmagdApp/widget-manager/blob/v0.1.0/guides/public-api.md)
-- [Lifecycle](https://github.com/aboulmagdApp/widget-manager/blob/v0.1.0/guides/lifecycle.md)
-- [Resource ownership for GIS widgets](https://github.com/aboulmagdApp/widget-manager/blob/v0.1.0/guides/resource-ownership.md)
-- [State machine and opening policies](https://github.com/aboulmagdApp/widget-manager/blob/v0.1.0/guides/state-machine.md)
-- [Widget configuration](https://github.com/aboulmagdApp/widget-manager/blob/v0.1.0/guides/configuration.md)
+- [Public API](https://github.com/aboulmagdApp/widget-manager/blob/v0.2.0/guides/public-api.md)
+- [Lifecycle](https://github.com/aboulmagdApp/widget-manager/blob/v0.2.0/guides/lifecycle.md)
+- [Resource ownership for GIS widgets](https://github.com/aboulmagdApp/widget-manager/blob/v0.2.0/guides/resource-ownership.md)
+- [State machine and opening policies](https://github.com/aboulmagdApp/widget-manager/blob/v0.2.0/guides/state-machine.md)
+- [Widget configuration](https://github.com/aboulmagdApp/widget-manager/blob/v0.2.0/guides/configuration.md)
 
 ## Credits
 

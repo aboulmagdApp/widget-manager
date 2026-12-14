@@ -1,6 +1,6 @@
 {
   "name": "example-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "preview": "vite preview --port 4174 --strictPort"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0",
-    "@m.magd/widget-manager-react": "0.1.0",
+    "@m.magd/widget-manager-core": "0.2.0",
+    "@m.magd/widget-manager-react": "0.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

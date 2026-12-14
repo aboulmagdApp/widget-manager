@@ -1,6 +1,6 @@
 {
   "name": "example-angular",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,9 +12,9 @@
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
-    "@m.magd/widget-manager-angular": "0.1.0",
-    "@m.magd/widget-manager-core": "0.1.0",
-    "@m.magd/widget-manager-dom": "0.1.0",
+    "@m.magd/widget-manager-angular": "0.2.0",
+    "@m.magd/widget-manager-core": "0.2.0",
+    "@m.magd/widget-manager-dom": "0.2.0",
     "rxjs": "^7.8.2",
     "tslib": "^2.8.1"
   },
