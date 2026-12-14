@@ -1,6 +1,6 @@
 {
   "name": "example-nextjs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "start": "next start --port 3100"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0",
-    "@m.magd/widget-manager-react": "0.1.0",
+    "@m.magd/widget-manager-core": "0.2.0",
+    "@m.magd/widget-manager-react": "0.2.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,6 +1,6 @@
 {
   "name": "example-vanilla-js",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0",
-    "@m.magd/widget-manager-dom": "0.1.0"
+    "@m.magd/widget-manager-core": "0.2.0",
+    "@m.magd/widget-manager-dom": "0.2.0"
   },
   "devDependencies": {
     "vite": "^8.4.2"

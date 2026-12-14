@@ -1,6 +1,6 @@
 {
   "name": "@m.magd/widget-manager-angular",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Angular adapter for @m.magd/widget-manager-core (dependency injection and signals)",
   "keywords": [
     "widget",
@@ -39,7 +39,7 @@
     "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0"
+    "@m.magd/widget-manager-core": "0.2.0"
   },
   "peerDependencies": {
     "@angular/core": ">=21.0.0 <22.0.0"

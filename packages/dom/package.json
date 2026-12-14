@@ -1,6 +1,6 @@
 {
   "name": "@m.magd/widget-manager-dom",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Plain JavaScript UI for @m.magd/widget-manager-core",
   "keywords": [
     "widget",
@@ -41,7 +41,7 @@
     "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json && node ../../scripts/copy-css.mjs"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0"
+    "@m.magd/widget-manager-core": "0.2.0"
   },
   "publishConfig": {
     "access": "public"

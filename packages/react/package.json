@@ -1,6 +1,6 @@
 {
   "name": "@m.magd/widget-manager-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React adapter for @m.magd/widget-manager-core (works with Next.js App Router)",
   "keywords": [
     "widget",
@@ -42,7 +42,7 @@
     "build": "node ../../scripts/clean.mjs && tsc -p tsconfig.json && node ../../scripts/copy-css.mjs"
   },
   "dependencies": {
-    "@m.magd/widget-manager-core": "0.1.0"
+    "@m.magd/widget-manager-core": "0.2.0"
   },
   "peerDependencies": {
     "react": ">=18.0.0"

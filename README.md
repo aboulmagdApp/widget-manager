@@ -299,7 +299,7 @@ See [configuration](guides/configuration.md#changing-metadata).
 
 ## Agent Skill
 
-[`skills/widget-manager`](skills/widget-manager/SKILL.md) is an instruction file for coding agents. It helps an agent add Widget Manager to your app or review existing widgets: installation, lifecycle hooks, cancellation, resource cleanup and lifecycle tests, for plain JavaScript, React, Next.js and Angular. It is written for version 0.1.0.
+[`skills/widget-manager`](skills/widget-manager/SKILL.md) is an instruction file for coding agents. It helps an agent add Widget Manager to your app or review existing widgets: installation, lifecycle hooks, cancellation, resource cleanup and lifecycle tests, for plain JavaScript, React, Next.js and Angular. It is written for version 0.2.0.
 
 The skill was created by Claude, Anthropic's AI assistant. Widget Manager is created and maintained by Mohamed Aboulmagd.
 
