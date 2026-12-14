@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0: Angular Integration (unreleased)
+## 0.2.0: Angular Integration (2026-12-14)
 
 All four packages now share one version. There are no breaking API changes. `dom`, `react` and `angular` pin the same `core` version, so upgrade the packages you use together.
 
